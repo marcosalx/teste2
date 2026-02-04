@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Minha Princesa ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --accent-red:#ff0040;
+  --gold:#ffd700;
+  --silver:#c0c0c0;
+  --black:#0a0a0a;
+  --glass:rgba(15,15,15,.65);
+  --girlfriend-name:"Vanessa";
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins,sans-serif;
+  background:black;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* =======================
+   VÍDEO DE FUNDO
+======================= */
+.bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  filter:brightness(.55) contrast(1.15);
+}
+
+.video-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  background:radial-gradient(circle,rgba(0,0,0,.3),rgba(0,0,0,.85));
+}
+
+/* =======================
+   INTRO MODAL
+======================= */
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  display:grid;
+  place-items:center;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(10px);
+  transition:opacity .6s ease;
+}
+.intro.hide{opacity:0}
+
+.intro-box{
+  width:min(900px,92vw);
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--glass);
+  border:1px solid rgba(255,0,64,.4);
+  box-shadow:0 30px 90px rgba(0,0,0,.8);
+}
+
+.intro-title{
+  padding:18px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:600;
+  background:linear-gradient(45deg,var(--accent-red),var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.intro video{
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+}
+
+.progress{
+  height:5px;
+  width:100%;
+  background:rgba(255,255,255,.15);
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent-red),var(--gold));
+}
+
+.intro-ui{
+  display:flex;
+  gap:12px;
+  padding:16px;
+  justify-content:center;
+  background:rgba(0,0,0,.55);
+}
+
+.intro-ui button{
+  padding:14px 24px;
+  border-radius:999px;
+  border:2px solid rgba(255,0,64,.85);
+  background:rgba(0,0,0,.4);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+.intro-ui button:hover{
+  box-shadow:0 0 20px rgba(255,0,64,.6);
+  transform:scale(1.05);
+}
+
+/* =======================
+   CONTEÚDO
+======================= */
+.container{
+  position:relative;
+  z-index:10;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.header h1{
+  font-size:3.5rem;
+  background:linear-gradient(45deg,var(--accent-red),var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.girlfriend-name::before{content:var(--girlfriend-name)}
+
+.header p{color:var(--silver)}
+
+.love-card{
+  background:rgba(20,20,20,.85);
+  border-radius:25px;
+  padding:50px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.8);
+}
+
+.love-card h2{
+  font-size:2.5rem;
+  margin-bottom:30px;
+  color:white;
+}
+
+.love-message{
+  color:var(--silver);
+  line-height:1.8;
+  font-size:1.2rem;
+}
+
+.footer{
+  margin-top:80px;
+  text-align:center;
+  color:var(--silver);
+}
+
+.heart{color:var(--accent-red);animation:pulse 1s infinite}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- VÍDEO DE FUNDO -->
+<video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto">
+  <source src="https://files.catbox.moe/5p3cyz.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro-box">
+    <div class="intro-title">Uma lembrança pra você ❤️</div>
+
+    <video id="introVideo" playsinline preload="auto">
+      <source src="https://files.catbox.moe/5p3cyz.mp4" type="video/mp4">
+    </video>
+
+    <div class="progress"><span id="progressBar"></span></div>
+
+    <div class="intro-ui" id="introUI">
+      <button id="enterBtn">▶️ Começar com som</button>
+      <button id="skipBtn">⏭️ Pular</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <header class="header">
+    <h1>Para Minha <span class="girlfriend-name"></span></h1>
+    <p>Uma declaração de amor criada especialmente pra você ❤️</p>
+  </header>
+
+  <main class="love-card">
+    <h2>Minha Alma Gêmea 💕</h2>
+    <div class="love-message">
+      <p><span class="girlfriend-name"></span>, você é a razão do meu despertar feliz e o último pensamento antes de dormir.</p><br>
+      <p>Com você descobri que o amor é lar, paz e certeza. Eu te amo mais do que palavras conseguem explicar.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Criado com todo <span class="heart">❤️</span> do universo</p>
+    <p>Feliz Dia dos Namorados 💑</p>
+  </footer>
+</div>
+
+<script>
+const bgVideo = document.getElementById('bgVideo');
+const intro = document.getElementById('intro');
+const introVideo = document.getElementById('introVideo');
+const enterBtn = document.getElementById('enterBtn');
+const skipBtn = document.getElementById('skipBtn');
+const progressBar = document.getElementById('progressBar');
+
+bgVideo.pause();
+
+function closeIntro(sync=true){
+  if(sync){
+    try{bgVideo.currentTime=introVideo.currentTime||0}catch(e){}
+  }
+  bgVideo.play().catch(()=>{});
+  intro.classList.add('hide');
+  setTimeout(()=>intro.remove(),600);
+}
+
+enterBtn.onclick=async()=>{
+  bgVideo.pause();
+  introVideo.muted=false;
+  await introVideo.play();
+  document.getElementById('introUI').style.display='none';
+
+  introVideo.ontimeupdate=()=>{
+    progressBar.style.width=(introVideo.currentTime/introVideo.duration*100)+'%';
+  }
+
+  introVideo.onended=()=>closeIntro(true);
+}
+
+skipBtn.onclick=()=>closeIntro(false);
+</script>
+
+</body>
+</html>
